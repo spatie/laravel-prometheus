@@ -39,7 +39,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 
 ## Documentation
 
-You can find full documentation on [our dedicated documentation site](https://docs.spatie.be/laravel-prometheus).
+You can find full documentation on [our dedicated documentation site](https://spatie.be/docs/laravel-prometheus/v1/introduction).
 
 ## Testing
 
