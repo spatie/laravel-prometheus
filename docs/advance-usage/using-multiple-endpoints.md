@@ -24,5 +24,5 @@ use Spatie\Prometheus\Facades\Prometheus;
 
 Prometheus::addGauge('User count')
     ->urlName('alternative')
-    ->value(fn() => User::count();
+    ->value(fn() => User::count());
 ```
