@@ -30,14 +30,12 @@ class Counter implements MetricType
             $this->setInitialValue($initialValue);
         }
 
-        $this->namespace = Str::of(config('prometheus.default_namespace'))
-            ->slug('_')
-            ->lower();
+        $this->namespace($namespace ?? (string) config('prometheus.default_namespace'));
     }
 
     public function namespace(string $namespace): self
     {
-        $this->namespace = $namespace;
+        $this->namespace = Str::slug($namespace, '_');
 
         return $this;
     }

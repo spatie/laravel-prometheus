@@ -27,6 +27,20 @@ it('can use a custom namespace', function () {
     assertPrometheusResultsMatchesSnapshot();
 });
 
+it('exports a custom namespace in snake case', function (Closure $addMetric) {
+    $addMetric();
+
+    $this->get(route('prometheus.default'))
+        ->assertSuccessful()
+        ->assertSee('my_custom_namespace_my_metric 1')
+        ->assertDontSee('app_my_metric');
+})->with([
+    'gauge, as argument' => [fn () => Prometheus::addGauge('my metric', 1, namespace: 'My custom namespace')],
+    'gauge, as method' => [fn () => Prometheus::addGauge('my metric', 1)->namespace('My custom namespace')],
+    'counter, as argument' => [fn () => Prometheus::addCounter('my metric', 1, namespace: 'My custom namespace')],
+    'counter, as method' => [fn () => Prometheus::addCounter('my metric', 1)->namespace('My custom namespace')],
+]);
+
 it('can render a gauge with all options', function () {
     /** @var Gauge $gauge */
     Prometheus::addGauge('my gauge')
